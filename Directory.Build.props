@@ -31,7 +31,7 @@
 
 	<!-- default package properties -->
 	<PropertyGroup>
-		<Company>AAE IT Services Center</Company>
+		<Company>College of Agricultural &amp; Life Sciences</Company>
 		<Copyright>© University of Wisconsin $([System.DateTime]::Now.Year)</Copyright>
 		<Authors>Eric Dieckman</Authors>
 		<PackageProjectUrl>$(RepositoryUrl)</PackageProjectUrl>
