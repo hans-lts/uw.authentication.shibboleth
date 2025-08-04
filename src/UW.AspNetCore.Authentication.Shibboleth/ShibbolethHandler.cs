@@ -267,7 +267,7 @@ public class ShibbolethHandler : AuthenticationHandler<ShibbolethOptions>,
         // if using challenge, another handler will be handling authentication (typically cookie middleware)
         if (Options.UseChallenge)
         {
-            Logger.LogDebug("Using Shibboleth Challenge authentication flow")
+            Logger.LogDebug("Using Shibboleth Challenge authentication flow");
 
             // taken from RemoteAuthenticationHandler
             // https://github.com/dotnet/aspnetcore/blob/f98b1df4aca8b0919173a4a96f0b094a0c011308/src/Security/Authentication/Core/src/RemoteAuthenticationHandler.cs#L195
