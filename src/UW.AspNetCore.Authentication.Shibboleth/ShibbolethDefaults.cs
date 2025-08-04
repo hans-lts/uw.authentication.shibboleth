@@ -23,14 +23,7 @@ public static class ShibbolethDefaults
     public const string Issuer = "Shibboleth";
 
     /// <summary>
-    /// Value in the header indicating that a Shibboleth session is present
+    /// Value in the IIS server variables or Apache headers indicating that a Shibboleth session is present
     /// </summary>
-    /// <remarks>Used for Linux or (not recommended) IIS in Header mode</remarks>
-    public const string HeaderShibIndexName = "ShibSessionIndex";
-
-    /// <summary>
-    /// Value in the IIS server variables indicating that a Shibboleth session is present
-    /// </summary>
-    /// <remarks>Used for IIS in variable mode - default starting in Shibboleth SP v3</remarks>
-    public const string VariableShibIndexName = "Shib-Session-ID";
+    public const string ShibIndexName = "Shib-Session-ID";
 }

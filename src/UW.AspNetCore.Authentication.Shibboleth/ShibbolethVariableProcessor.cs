@@ -21,7 +21,7 @@ public class ShibbolethVariableProcessor : IShibbolethProcessor
     public bool IsShibbolethSession(HttpContext context)
     {
         // look for the presence of the Shib-Session-Index - indicates a Shibboleth session in effect
-        return !string.IsNullOrEmpty(context.GetServerVariable(ShibbolethDefaults.VariableShibIndexName));
+        return !string.IsNullOrEmpty(context.GetServerVariable(ShibbolethDefaults.ShibIndexName));
     }
 
     /// <summary>
