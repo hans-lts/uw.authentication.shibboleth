@@ -22,7 +22,7 @@ public class ShibbolethHeaderProcessor : IShibbolethProcessor
     public bool IsShibbolethSession(HttpContext context)
     {
         // look for the presence of the ShibSessionIndex - indicates a Shibboleth session in effect
-        if (context.Request.Headers.TryGetValue(ShibbolethDefaults.HeaderShibIndexName, out StringValues shib_index))
+        if (context.Request.Headers.TryGetValue(ShibbolethDefaults.ShibIndexName, out StringValues shib_index))
         {
             return !StringValues.IsNullOrEmpty(shib_index);
         }

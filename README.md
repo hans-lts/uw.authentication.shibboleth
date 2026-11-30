@@ -41,16 +41,16 @@ That's it!! The `HttpContext.User` is populated with Shibboleth attributes.
 
 ## Using Apache on Linux
 
-Headers must be forwarded from the Apache Reverse Proxy into the ASP.NET app running on Kestrel.  This is done using the `RequestHeader` declaration.  You must manually define every header from Shibboleth that you wish to use in the ASP.NET app.   **ShibSessionIndex** is **required** at a minimum, as that is what the library uses to determine if a Shibboleth session is in place.
+Headers must be forwarded from the Apache Reverse Proxy into the ASP.NET app running on Kestrel.  This is done using the `RequestHeader` declaration.  You must manually define every header from Shibboleth that you wish to use in the ASP.NET app.   **Shib-Session-ID** is **required** at a minimum, as that is what the library uses to determine if a Shibboleth session is in place.
 
-		RequestHeader set isMemberOf %{isMemberOf}e
-		RequestHeader set eppn %{eppn}e
-		RequestHeader set sn %{sn}e
-		RequestHeader set givenName %{givenName}e
-		RequestHeader set mail %{mail}e
-		RequestHeader set uid %{uid}e
-		RequestHeader set wiscEduPVI %{wiscEduPVI}e
-		RequestHeader set ShibSessionIndex %{ShibSessionIndex}e
+		RequestHeader set isMemberOf %{isMemberOf}e env=isMemberOf
+		RequestHeader set eppn %{eppn}e env=eppn
+		RequestHeader set sn %{sn}e env=sn
+		RequestHeader set givenName %{givenName}e env=givenName
+		RequestHeader set mail %{mail}e env=mail
+		RequestHeader set uid %{uid}e env=uid
+		RequestHeader set wiscEduPVI %{wiscEduPVI}e env=wiscEduPVI
+		RequestHeader set Shib-Session-ID %{Shib-Session-ID}e env=Shib-Session-ID
 
 You must also add `UseForwardedHeaders` to the Program.cs/Startup.cs file.  See [Microsoft documentation](https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/proxy-load-balancer#other-proxy-server-and-load-balancer-scenarios) for more information
 # `ShibbolethOptions` Class

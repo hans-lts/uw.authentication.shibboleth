@@ -212,6 +212,8 @@ public class ShibbolethHandler : AuthenticationHandler<ShibbolethOptions>,
 
         if (shibbolethProcessor == null || !shibbolethProcessor.IsShibbolethSession(Context))
         {
+            Logger.LogDebug("Custom Shibboleth processor not provided or no Shibboleth session detected.");
+
             // check for variables first.  This is the preferred method when using IIS7 and considered more secure
             // https://wiki.shibboleth.net/confluence/display/SP3/AttributeAccess#AttributeAccess-ServerVariables
             shibbolethProcessor = new ShibbolethVariableProcessor(shibbolethAttributes);
@@ -219,17 +221,24 @@ public class ShibbolethHandler : AuthenticationHandler<ShibbolethOptions>,
             // is Shibboleth enabled and in variable mode?
             if (!shibbolethProcessor.IsShibbolethSession(Context))
             {
+                Logger.LogDebug("Shibboleth not in variable mode or session not detected.");
+
                 // Shibboleth isn't enabled, or is in header mode.  Check header mode
                 shibbolethProcessor = new ShibbolethHeaderProcessor(shibbolethAttributes);
 
                 if (!shibbolethProcessor.IsShibbolethSession(Context))
                 {
+                    Logger.LogDebug("Shibboleth not in header mode or session not detected.");
                     // no Shibboleth sessions in header or variable mode.  Not authenticated.
                     // no result, as authentication may be handled by something else later
+
+                    Logger.LogDebug("No Shibboleth authentication result.");
                     return HandleRequestResult.NoResult();
                 }
             }
         }
+
+        Logger.LogDebug("Shibboleth session detected. Creating identity and extracting attribute values.");
 
         var identity = new ClaimsIdentity(ClaimsIssuer);
         ShibbolethAttributeValueCollection userData = shibbolethProcessor.ExtractAttributeValues(Context);
@@ -258,6 +267,8 @@ public class ShibbolethHandler : AuthenticationHandler<ShibbolethOptions>,
         // if using challenge, another handler will be handling authentication (typically cookie middleware)
         if (Options.UseChallenge)
         {
+            Logger.LogDebug("Using Shibboleth Challenge authentication flow");
+
             // taken from RemoteAuthenticationHandler
             // https://github.com/dotnet/aspnetcore/blob/f98b1df4aca8b0919173a4a96f0b094a0c011308/src/Security/Authentication/Core/src/RemoteAuthenticationHandler.cs#L195
             AuthenticateResult result = await Context.AuthenticateAsync(SignInScheme);
@@ -316,6 +327,8 @@ public class ShibbolethHandler : AuthenticationHandler<ShibbolethOptions>,
     protected virtual async Task<AuthenticationTicket> CreateTicketAsync(
         ClaimsIdentity identity, AuthenticationProperties properties, ShibbolethAttributeValueCollection userData)
     {
+        Logger.LogDebug("Creating Shibboleth authentication ticket.");
+
         // examine the specified user data, determine if requisite data is present, and optionally add it
         foreach (ShibbolethClaimAction action in Options.ClaimActions)
         {
